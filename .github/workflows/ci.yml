@@ -2,13 +2,13 @@ name: CI/CD Hospital Pipeline
 
 on:
   push:
-    branches: [ "**" ] # Se ejecuta al hacer push en cualquier rama
+    branches: [ "**" ] 
   pull_request:
-    branches: [ "**" ] # Se ejecuta al hacer PR en cualquier rama
+    branches: [ "**" ] 
 
 permissions:
-  contents: write  # Permiso para subir el badge de cobertura al repositorio
-  checks: write    # Permiso para generar el reporte de tests
+  contents: write  
+  checks: write    
 
 jobs:
   build-and-test:
@@ -35,10 +35,11 @@ jobs:
 
     - name: Publicar Reporte de Resultados de Pruebas
       uses: dorny/test-reporter@v1
-      if: always() # Ejecutar aunque alguna prueba falle
+      if: always() 
       with:
         name: Resultados JUnit/Failsafe
-        path: target/failsafe-reports/*.xml 
+        # AQUI ESTÁ EL ARREGLO: Filtramos solo los XML de los tests
+        path: 'target/failsafe-reports/TEST-*.xml' 
         reporter: java-junit
 
     - name: Generar Badge de Cobertura de JaCoCo
